@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>人员信息录入</title>
+<style>
+:root{--bg:#f4f6f8;--card:#fff;--ink:#17202a;--muted:#687482;--line:#dfe5eb;--brand:#176b5b;--brand2:#0f5548;--soft:#e8f3f0;--danger:#b42318;--radius:18px}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
+.wrap{width:min(760px,100%);margin:0 auto;padding:20px 16px 42px}.hero{padding:24px 4px 16px}.eyebrow{color:var(--brand);font-size:13px;font-weight:700;letter-spacing:.12em}.hero h1{margin:6px 0 8px;font-size:30px}.hero p{margin:0;color:var(--muted);line-height:1.6}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px;box-shadow:0 8px 28px rgba(23,32,42,.06)}
+.notice{margin:0 0 18px;padding:12px 14px;border-radius:12px;background:#fff7e6;color:#7a4b00;font-size:14px;line-height:1.55}.notice.ok{background:var(--soft);color:var(--brand2)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}.field{display:flex;flex-direction:column;gap:7px}.field.full{grid-column:1/-1}label{font-size:14px;font-weight:650}label span{color:var(--danger)}
+input,select{width:100%;min-height:48px;border:1px solid #cfd8e0;border-radius:12px;padding:11px 12px;background:#fff;color:var(--ink);font:inherit;outline:none}input:focus,select:focus{border-color:var(--brand);box-shadow:0 0 0 3px rgba(23,107,91,.14)}
+.photo-row{display:flex;gap:16px;align-items:center}.preview{width:112px;height:140px;flex:0 0 auto;border:1px dashed #aebbc6;border-radius:14px;background:#eef2f5;display:grid;place-items:center;overflow:hidden;color:var(--muted);font-size:13px;text-align:center}.preview img{width:100%;height:100%;object-fit:cover}.photo-help{color:var(--muted);font-size:13px;line-height:1.6}
+.actions{display:flex;gap:12px;margin-top:22px}.btn{border:0;border-radius:13px;min-height:50px;padding:12px 18px;font:inherit;font-weight:700;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}.primary{flex:1;background:var(--brand);color:#fff}.primary:active{background:var(--brand2)}.primary:disabled{opacity:.55;cursor:wait}.ghost{background:#edf1f4;color:var(--ink)}
+.status{min-height:24px;margin:14px 2px 0;font-size:14px;line-height:1.55}.status.success{color:var(--brand2)}.status.error{color:var(--danger)}
+details{margin-top:18px;background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:16px 20px}summary{cursor:pointer;font-weight:700}details p,details li{color:var(--muted);line-height:1.65;font-size:14px}pre{overflow:auto;background:#101820;color:#e8f0f2;border-radius:12px;padding:14px;font-size:12px;line-height:1.55;white-space:pre-wrap}
+@media(max-width:560px){.grid{grid-template-columns:1fr}.field.full{grid-column:auto}.card{padding:17px}.photo-row{align-items:flex-start}.actions{flex-direction:column}.hero h1{font-size:27px}}
+</style>
+</head>
+<body>
+<main class="wrap">
+<header class="hero"><div class="eyebrow">内部信息收集</div><h1>人员信息录入</h1><p>在手机上填写并上传照片，保存后会显示在展示页。本页不收集出生日期、学号等敏感信息。</p></header>
+<section class="card">
+<p id="modeNotice" class="notice">正在检查数据连接…</p>
+<form id="personForm">
+<div class="grid">
+<div class="field full"><label>照片</label><div class="photo-row"><div id="preview" class="preview">暂无照片</div><div><input id="photo" type="file" accept="image/*"><p class="photo-help">点选后可从手机相册选择。照片会自动压缩后上传。</p></div></div></div>
+<div class="field"><label for="name">姓名 <span>*</span></label><input id="name" required maxlength="50" autocomplete="name" placeholder="请输入姓名"></div>
+<div class="field"><label for="gender">性别</label><select id="gender"><option value="">不填写</option><option>女</option><option>男</option></select></div>
+<div class="field"><label for="school">学校名称</label><input id="school" maxlength="100" placeholder="请输入学校名称"></div>
+<div class="field"><label for="level">层次</label><select id="level"><option value="">请选择</option><option>本科</option><option>硕士研究生</option><option>博士研究生</option><option>其他</option></select></div>
+<div class="field"><label for="major">专业</label><input id="major" maxlength="100" placeholder="请输入专业"></div>
+<div class="field"><label for="duration">学制</label><input id="duration" maxlength="30" placeholder="例如：2年"></div>
+<div class="field"><label for="category">学历类别</label><input id="category" maxlength="50" placeholder="例如：普通高等教育"></div>
+<div class="field"><label for="study_form">学习形式</label><input id="study_form" maxlength="50" placeholder="例如：普通全日制"></div>
+<div class="field"><label for="college">分院</label><input id="college" maxlength="100" placeholder="请输入分院"></div>
+<div class="field"><label for="department">系所</label><input id="department" maxlength="100" placeholder="请输入系所"></div>
+</div>
+<div class="actions"><button id="saveBtn" class="btn primary" type="submit">保存并发布</button><a class="btn ghost" href="index.html">查看展示页</a></div>
+<p id="status" class="status" aria-live="polite"></p>
+</form>
+</section>
+<details>
+<summary>首次使用：连接 Supabase</summary>
+<p>未填写连接信息时，本页是演示模式，数据只保存在当前浏览器。正式使用前，在 Supabase SQL Editor 执行下面内容，并新建一个公开的 Storage bucket，名称填 <b>photos</b>。</p>
+<pre>create table if not exists public.people (
+  id uuid primary key default gen_random_uuid(),
+  created_at timestamptz default now(),
+  name text not null,
+  gender text, school text, level text, major text,
+  duration text, category text, study_form text,
+  college text, department text, photo_url text
+);
+alter table public.people enable row level security;
+create policy "public read people" on public.people
+for select to anon using (true);
+create policy "public add people" on public.people
+for insert to anon with check (true);
+create policy "public upload photos" on storage.objects
+for insert to anon with check (bucket_id = 'photos');
+create policy "public read photos" on storage.objects
+for select to anon using (bucket_id = 'photos');</pre>
+<p>然后把本文件和 index.html 底部的 SUPABASE_URL、SUPABASE_ANON_KEY 换成你的项目地址和 anon public key。不要填 service_role key。因为录入页不设登录，拿到录入链接的人都能新增记录，请不要把录入链接公开发布。</p>
+</details>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const SUPABASE_URL = "https://otslysbgzkqytoyrggsn.supabase.co";
+const SUPABASE_ANON_KEY = "sb_publishable_6Na9ue163H4Koz1L0I1zCg_smAFtDLZ";
+const BUCKET = "photos";
+const configured = SUPABASE_URL.startsWith("https://") && !SUPABASE_ANON_KEY.includes("在这里填");
+const client = configured && window.supabase ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY) : null;
+const $ = id => document.getElementById(id);
+const fields = ["name","gender","school","level","major","duration","category","study_form","college","department"];
+let selectedFile = null;
+$("modeNotice").textContent = client ? "已连接 Supabase：保存后，其他人打开展示页即可看到。" : "演示模式：尚未连接 Supabase，保存内容只在当前浏览器可见。";
+$("modeNotice").classList.toggle("ok", !!client);
+function setStatus(text, type="") { const el=$("status"); el.textContent=text; el.className="status "+type; }
+function readAsDataUrl(file){return new Promise((resolve,reject)=>{const r=new FileReader();r.onload=()=>resolve(r.result);r.onerror=reject;r.readAsDataURL(file);});}
+async function compressImage(file){
+  if(!file) return null;
+  const dataUrl = await readAsDataUrl(file);
+  const img = new Image(); img.src = dataUrl;
+  await img.decode();
+  const max = 900, scale = Math.min(1, max / Math.max(img.width, img.height));
+  const canvas = document.createElement("canvas");
+  canvas.width = Math.max(1, Math.round(img.width * scale));
+  canvas.height = Math.max(1, Math.round(img.height * scale));
+  canvas.getContext("2d").drawImage(img,0,0,canvas.width,canvas.height);
+  const blob = await new Promise(resolve => canvas.toBlob(resolve,"image/jpeg",0.82));
+  return { blob, dataUrl: canvas.toDataURL("image/jpeg",0.82) };
+}
+$("photo").addEventListener("change", async event => {
+  selectedFile = event.target.files[0] || null;
+  if(!selectedFile){ $("preview").textContent="暂无照片"; return; }
+  const url = await readAsDataUrl(selectedFile);
+  $("preview").innerHTML = "";
+  const img = document.createElement("img"); img.src=url; img.alt="照片预览";
+  $("preview").appendChild(img);
+});
+$("personForm").addEventListener("submit", async event => {
+  event.preventDefault();
+  const btn=$("saveBtn"); btn.disabled=true; btn.textContent="正在保存…"; setStatus("");
+  try{
+    const person={};
+    fields.forEach(key=>person[key]=$(key).value.trim());
+    if(!person.name) throw new Error("请先填写姓名。");
+    const image=await compressImage(selectedFile);
+    if(client){
+      person.photo_url=null;
+      if(image){
+        const path=`${Date.now()}-${Math.random().toString(36).slice(2)}.jpg`;
+        const up=await client.storage.from(BUCKET).upload(path,image.blob,{contentType:"image/jpeg",upsert:false});
+        if(up.error) throw up.error;
+        person.photo_url=client.storage.from(BUCKET).getPublicUrl(path).data.publicUrl;
+      }
+      const res=await client.from("people").insert(person);
+      if(res.error) throw res.error;
+    }else{
+      person.photo_url=image ? image.dataUrl : null;
+      person.created_at=new Date().toISOString();
+      const key="roster_demo_people";
+      const list=JSON.parse(localStorage.getItem(key)||"[]");
+      list.unshift(person); localStorage.setItem(key,JSON.stringify(list));
+    }
+    event.target.reset(); selectedFile=null; $("preview").textContent="暂无照片";
+    setStatus(client?"保存成功，已发布到展示页。":"已保存到演示数据，可打开展示页查看。","success");
+  }catch(err){
+    console.error(err); setStatus("保存失败："+(err.message||"请检查 Supabase 表、photos 存储桶和权限设置。"),"error");
+  }finally{btn.disabled=false;btn.textContent="保存并发布";}
+});
+</script>
+</body>
+</html>
